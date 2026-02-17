@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Vite App</title>
+  </head>
+  <body>
+    <main id="app" class="flex flex-col h-screen">
+      <header class="">
+        <div class="container">
+          <div class="py-2">
+            <h1 class="text-3xl text-teal-500 font-san font-bold">
+              Hikari Solution
+            </h1>
+            <p class="text-teal-800 font-san">Invoice App for shop</p>
+          </div>
+        </div>
+      </header>
+      <section class="mt-3">
+        <div class="container ">
+          <form action="" id="createRecordForm" class="block print:hidden">
+            <div class="grid grid-cols-3 gap-3">
+              <div class="col-span-1">
+                <select
+                  id="productSelect"
+                  name="product_select"
+                  required
+                  class="select select-accent w-full max-w-xs"
+                >
+                  <option disabled selected value="">Select a product</option>
+                </select>
+              </div>
+              <div class="col-span-1">
+                <input
+                  type="number"
+                  name="quantity"
+                  required
+                  placeholder="Your Quantity"
+                  class="input input-bordered input-accent w-full max-w-xs"
+                />
+              </div>
+              <div class="col-span-1">
+                <button type="submit" class="btn btn-accent w-full">
+                  Add Record
+                </button>
+              </div>
+            </div>
+          </form>
+          <div class="overflow-x-auto pt-3">
+            <table class="table table-fixed w-full">
+              <!-- head -->
+              <thead>
+                <tr class="text-end">
+                  <th>Product name</th>
+                  <th>Price</th>
+                  <th>Quantity</th>
+                  <th>Cost</th>
+                  <th class="table-cell print:hidden">Action</th>
+                </tr>
+              </thead>
+              <tbody id="recordGroup">
+                <tr class="text-center hidden last:table-row">
+                  <th colspan="6" class="text-lg">There is no record yet</th>
+                </tr>
+                <!-- row 1 -->
+                <!-- <tr class="text-end">
+                  <th>1</th> -->
+                <!-- <td>Apple</td>
+                  <td>2000</td>
+                  <td>2</td>
+                  <td>4000</td>
+                  <td class="text-red-600 font-bold">Remove</td>
+                </tr> -->
+              </tbody>
+              <tfoot>
+                <tr class="text-end">
+                  <th class="text-lg font-bold" colspan="3">Total</th>
+
+                  <td class="text-lg font-bold" id="recordTotal">0</td>
+                  <td></td>
+                </tr>
+                <tr class="text-end">
+                  <th class="text-lg font-bold" colspan="3">Tax</th>
+
+                  <td class="text-lg font-bold" id="recordTax">0</td>
+                  <td></td>
+                </tr>
+
+                <tr class="text-end">
+                  <th class="text-lg font-bold" colspan="3">Net Total</th>
+
+                  <td class="text-lg font-bold" id="recordNetTotal">0</td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          <p class="w-full text-center mt-4 text-3xl font-bold hidden print:block">Thank You!</p>
+        </div>
+      </section>
+      <section
+        id="productSideBar"
+        class="fixed right-0 w-[450px] h-screen translate-x-full bg-white shadow"
+      >
+        <div class="p-3 flex justify-between">
+          <div class="">
+            <h1 class="text-3xl text-teal-500 font-san font-bold">
+              Manage Inventory
+            </h1>
+            <p class="text-teal-800 font-san">Available items</p>
+          </div>
+          <div class="m-3">
+            <button id="closeSideBar">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="size-6 text-slate-950 border pointer-events-none border-slate-950"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M6 18 18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div id="productGroup" class="flex flex-col p-3 gap-3">
+          <!-- <div class="border rounded-lg p-2 flex justify-between">
+            <h3>Apple</h3>
+            <p>500</p>
+          </div> -->
+        </div>
+        <div class="bg-slate-200 p-5 mt-5 rounded-lg">
+          <!-- <form action="" id="productCreateForm"> -->
+          <div class="grid grid-cols-3 grid-rows-2 gap-2">
+            <div class="col-span-3">
+              <input
+                type="text"
+                id="newProductName"
+                name="new_product_name"
+                placeholder="New Product Name"
+                class="input input-bordered input-accent w-full"
+              />
+            </div>
+            <div class="col-span-2">
+              <input
+                type="number"
+                id="newProductPrice"
+                name="new_product_price"
+                placeholder="New Product Price"
+                class="input input-bordered input-accent w-full max-w-xs"
+              />
+            </div>
+            <div class="col-span-1">
+              <button class="btn btn-accent w-full" id="addNewProductBtn">
+                Add Product
+              </button>
+            </div>
+          </div>
+          <!-- </form> -->
+        </div>
+      </section>
+      <footer class="mt-auto">
+        <div class="container">
+          <div class="flex justify-end gap-2 print:hidden">
+            <button class="btn btn-accent btn-outline" id="manageInventoryBtn">
+              Manage Inventory
+            </button>
+
+            <button class="btn btn-accent btn-outline" id="checkOut">Check out</button>
+          </div>
+        </div>
+      </footer>
+      <template id="productCardTemplate">
+        <div class="product-card border rounded-lg p-2 flex justify-between">
+          <h3 class="product-name">Apple</h3>
+          <p><span class="product-price">500 </span> mmk</p>
+        </div>
+      </template>
+      <template id="recordRowTemplate">
+        <tr class="text-end record-row group">
+          <td class="record-product-name">Apple</td>
+          <td class="record-product-price">2000</td>
+          <td class="flex justify-end gap-2 w-full items-center">
+            <button class="btn-sub hidden group-hover:inline-block active:bg-blue-500 border-0 rounded-full quantity-sub" id="sub-btn">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="size-6 pointer-events-none"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+                />
+              </svg>
+            </button>
+            <span class="record-quantity w-9">2</span>
+            <button class="btn-add hidden group-hover:inline-block active:bg-blue-500 border-0 rounded-full quantity-add" id="add-btn">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="size-6 pointer-events-none"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M12 9v6m3-3H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+                />
+              </svg>
+            </button>
+          </td>
+          <td class="record-cost">4000</td>
+          <td class="text-red-600 font-bold">
+            <button class="remove-record table-cell print:hidden">Remove</button>
+          </td>
+        </tr>
+      </template>
+    </main>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
